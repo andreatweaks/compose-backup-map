@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find storage your Docker Compose backup plan may be missing. Runs in your browser; no upload.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Compose Backup Map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>COMPOSE BACKUP MAP <span>LOCAL ONLY</span></header>
+<main>
+<p class="kicker">DOCKER COMPOSE · BACKUP PREFLIGHT</p>
+<h1>Did you back up<br>the database volume?</h1>
+<p class="lead">Your Compose file isn’t your data. Make a checklist of the volumes and host folders you’d need on a replacement machine.</p>
+<section id="drop" aria-label="Load Compose configuration">
+<button id="demo">Try the missing-volume demo</button>
+<p>Or drop a resolved Compose JSON file here.</p>
+<label for="pick">Choose a Compose JSON file</label> <input id="pick" type="file" accept=".json,application/json">
+<p><code>docker compose config --format json &gt; compose-resolved.json</code></p>
+<small>Your file stays in this tab. Don’t share the resolved file: it can contain secrets.</small>
+</section>
+<section id="out" aria-label="Backup checklist" aria-live="polite"></section>
+<footer>This is a planning aid, not restore verification. See <a href="https://docs.docker.com/reference/compose-file/volumes/">Docker’s volume reference</a> before planning a migration.</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
