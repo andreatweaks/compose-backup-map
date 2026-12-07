@@ -1,0 +1,8 @@
+{
+  "services": {
+    "photos": {"image":"example/photos:1", "volumes":[{"type":"bind","source":"/srv/example/photos","target":"/photos"}]},
+    "db": {"image":"postgres:16","volumes":[{"type":"volume","source":"database","target":"/var/lib/postgresql/data"}]},
+    "worker": {"image":"example/worker:1","volumes":[{"type":"tmpfs","target":"/scratch"}]}
+  },
+  "volumes":{"database":{"name":"example_database","external":true}}
+}
